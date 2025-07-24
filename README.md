@@ -1,3 +1,6 @@
+[![Latest version](https://img.shields.io/crates/v/auto_bench_fct.svg)](https://crates.io/crates/auto_bench_fct)
+[![Documentation](https://docs.rs/auto_bench_fct/badge.svg)](https://docs.rs/auto_bench_fct)
+
 A library for automatically benchmarking function call count and execution time in Rust.
 
 Minimal setup is required to use this library, a macro attribute is provided
@@ -10,6 +13,19 @@ to enable automatic benchmarking of functions, and a function to print the resul
 - Enable the `log` feature to log the results using the `log` crate with the info level.
   This crate supports multithreaded programs, and uses wall time to measure the execution time of
   functions, which is suitable for most use cases.
+
+# Installation
+
+Run
+```bash
+cargo add auto_bench_fct
+```
+or add the following to your `Cargo.toml`:
+
+```toml
+[dependencies]
+auto_bench_fct = "1"
+```
 
 # Usage
 

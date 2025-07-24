@@ -1,3 +1,10 @@
 [workspace]
 resolver = "3"
 members = ["auto_bench_fct", "auto_bench_fct_macros"]
+
+[profile.release]
+lto = "fat"
+compiler-units = 1
+opt-level = "z"
+panic = "abort"
+strip = "debuginfo"
