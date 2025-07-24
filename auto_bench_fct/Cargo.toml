@@ -1,0 +1,25 @@
+[package]
+name = "auto_bench_fct"
+version = "0.1.0"
+edition = "2024"
+description = "A library for automatically benchmarking function call count and execution time in Rust."
+license = "GPL-3"
+repository = "https://github.com/ClementGre/auto_bench_fct"
+readme = "../README.md"
+
+[features]
+disable = ["auto_bench_fct_macros/disable"]
+disable_hy = ["auto_bench_fct_macros/disable_hy"]
+
+[dependencies]
+log = { version = "0.4", optional = true }
+lazy_static = "1.5"
+colored = "3.0"
+auto_bench_fct_macros = { path = "../auto_bench_fct_macros" }
+
+[profile.release]
+lto = "fat"
+compiler-units = 1
+opt-level = "z"
+panic = "abort"
+strip = "debuginfo"

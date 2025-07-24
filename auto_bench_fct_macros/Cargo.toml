@@ -1,0 +1,28 @@
+[package]
+name = "auto_bench_fct_macros"
+version = "0.1.0"
+edition = "2024"
+description = "The macros of auto_bench_fct."
+license = "GPL-3"
+repository = "https://github.com/ClementGre/auto_bench_fct"
+readme = "../README.md"
+
+[lib]
+proc-macro = true
+
+[features]
+disable = []
+disable_hy = []
+
+[dependencies]
+syn = { version = "2.0", features = ["full"] }
+quote = "1.0"
+
+[profile.release]
+lto = "fat"
+compiler-units = 1
+opt-level = "z"
+panic = "abort"
+strip = "debuginfo"
+
+
