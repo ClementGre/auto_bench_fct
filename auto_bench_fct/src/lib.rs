@@ -66,18 +66,18 @@ use log::info;
 thread_local! {
     /// Stores the current call stack of function indices.
     /// The function index is a unique u32 identifier for the function.
-    static CALL_STACK: RefCell<Vec<u32>> = RefCell::new(Vec::new());
+    pub static CALL_STACK: RefCell<Vec<u32>> = RefCell::new(Vec::new());
 }
 lazy_static! {
     /// Stores the function call count and total duration for each function.
     /// The function index is a unique u32 identifier for the function.
     /// Mapping: (Function name, Function index) -> (Call count, Total duration)
-    static ref FUNCTION_METRICS: Mutex<HashMap<(String, u32), (u64, Duration)>> = Mutex::new(HashMap::new());
+    pub static ref FUNCTION_METRICS: Mutex<HashMap<(String, u32), (u64, Duration)>> = Mutex::new(HashMap::new());
 
     /// Stores the function call count and total duration for each function in a specific call stack.
     /// The function index is a unique u32 identifier for the function.
     /// Mapping: (function index stack) -> (Function name, Function index) -> (Call count, Total duration)
-    static ref FUNCTION_METRICS_HIERARCHY: Mutex<HashMap<Vec<u32>, HashMap<(String, u32), (u64, Duration)>>> = Mutex::new(HashMap::new());
+    pub static ref FUNCTION_METRICS_HIERARCHY: Mutex<HashMap<Vec<u32>, HashMap<(String, u32), (u64, Duration)>>> = Mutex::new(HashMap::new());
 }
 
 /// Gets the raw function metrics.
